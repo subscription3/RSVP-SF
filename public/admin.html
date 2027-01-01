@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Send-forth staff page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#013370;--cyan:#0098c2;--green:#20a27e;--ink:#14243a;--soft:#4c5c70;--line:#d5dce4;--gut:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#eef3f7;color:var(--ink);color-scheme:light;font:16px/1.5 Roboto,Arial,sans-serif}
+h1,h2,h3{margin:0;color:var(--navy);line-height:1.2}h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}p{margin:0}
+button,.btn{min-height:44px;padding:8px 20px;border:1px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font:500 16px Roboto,Arial,sans-serif;cursor:pointer}
+button:hover{background:#e3edf6}.main{background:linear-gradient(90deg,#007a9c,#14744f);border:0;color:#fff;font-weight:700}.main:hover{background:var(--navy)}
+.text{border:0;background:none;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}.risk{color:#a31a16}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #36a9e0;outline-offset:2px}
+label{display:block;font-weight:500}input:not([type=checkbox],[type=file]),select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid #75869a;border-radius:8px;background:#fff;color:var(--ink);font:400 16px Roboto,Arial,sans-serif}
+.soft{color:var(--soft)}.panel{background:#fff;border-radius:14px;padding:clamp(18px,3vw,30px)}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(150deg,var(--navy),#00708f 60%,#147a5e)}#gate .panel{width:min(430px,100%)}#gate img{height:58px;display:block;margin-bottom:22px}#gate form{display:grid;gap:16px;margin-top:18px}#gateMsg{margin-top:14px;font-weight:500}
+header{background:#fff;padding:12px var(--gut);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line)}header img{height:46px;display:block}header .who{margin-left:auto;overflow-wrap:anywhere}
+nav{background:var(--navy);padding:0 var(--gut);display:flex;gap:4px 26px;flex-wrap:wrap}nav button{border:0;border-radius:0;background:none;color:#fff;padding:12px 2px;border-bottom:4px solid transparent}nav button:hover{background:none;text-decoration:underline;text-underline-offset:5px}nav [aria-selected=true]{font-weight:700;border-color:#5fd0b0}
+main{max-width:1240px;margin:auto;padding:26px var(--gut) 60px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.top{justify-content:space-between;align-items:center;margin-bottom:18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.nums div{background:#fff;border-radius:14px;padding:16px 20px}.nums b{display:block;font-size:36px;line-height:1.1;color:var(--navy)}
+.filters{margin-bottom:14px}.filters label{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:#dfeaf3;color:var(--navy);font-size:15px}td b{font-weight:700}td small{display:block;font-size:14px;color:var(--soft)}
+.yes{color:#0f6a48;font-weight:700}.no{color:#8a3b12;font-weight:700}.none{padding:34px;text-align:center;background:#fff;border-radius:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;margin-top:16px}.cards>*{background:#fff;border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.pic{aspect-ratio:3/2;border-radius:10px;background:#dfeaf3;display:grid;place-items:center;overflow:hidden;color:var(--soft);text-align:center}.pic img{width:100%;height:100%;object-fit:cover}.pic.logo img{object-fit:contain;background:#fff}
+#fit{max-width:min(660px,94vw)}#fitBox{display:block;margin:16px auto 0;max-width:100%;max-height:52vh;border-radius:10px;cursor:move;touch-action:none;background:#dfeaf3}#fit input[type=range]{padding:0;border:0;accent-color:var(--cyan)}#fit label{margin-top:14px}#fitSmall{margin-top:10px;color:#8a3b12;font-weight:500}
+.tri{display:grid;grid-template-columns:90px 1fr;gap:10px}.tri label:nth-child(3),.tri button{grid-column:1/-1}.tri button{justify-self:start}.tri textarea{min-height:74px}
+blockquote{margin:0;white-space:pre-line;font-size:17px;overflow-wrap:anywhere}#details form{display:grid;gap:16px;max-width:620px}.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400}.tick input{width:20px;height:20px;margin:2px 0 0;flex:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;max-width:calc(100vw - 32px);z-index:9}#toast.bad{background:#8f1713}
+dialog{border:0;border-radius:14px;padding:26px;max-width:min(440px,92vw)}dialog::backdrop{background:#011d42b3}dialog .row{margin-top:20px;justify-content:flex-end}
+@media(max-width:720px){.nums b{font-size:28px}.nums div{padding:12px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 14px}td:empty{display:none}}
+@media print{header,nav,.filters,.top .row,td:last-child,th:last-child,#toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}th,td{padding:6px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="panel">
+  <img src="/logo.png" alt="InfraCredit">
+  <h1 id="gateTitle">Staff sign-in</h1>
+  <p class="soft" id="gateText">For invited InfraCredit staff only.</p>
+  <form id="signin" hidden>
+    <label>Email address<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <button class="main">Sign in</button>
+    <button class="text" type="button" id="forgot">I forgot my password</button>
+  </form>
+  <form id="choose" hidden>
+    <label>New password, at least 10 characters<input id="new1" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label>Type it again<input id="new2" type="password" autocomplete="new-password" minlength="10" required></label>
+    <button class="main">Save password</button>
+  </form>
+  <button type="button" id="gateOut" hidden>Sign out</button>
+  <p id="gateMsg" role="alert"></p>
+</div></div>
+
+<div id="app" hidden>
+  <header><img src="/logo.png" alt="InfraCredit"><div><h1>Send-forth staff page</h1></div><span class="who soft" id="who"></span><a class="btn" href="/" target="_blank" rel="noopener" id="view">View website</a><button id="signout">Sign out</button></header>
+  <nav role="tablist" aria-label="Staff page">
+    <button role="tab" data-tab="guests" id="t-guests">Guest list</button><button role="tab" data-tab="tributes" id="t-tributes">Tributes</button><button role="tab" data-tab="pictures" id="t-pictures">Pictures</button><button role="tab" data-tab="details" id="t-details">Event details</button>
+  </nav>
+  <main>
+    <section id="guests" role="tabpanel" aria-labelledby="t-guests">
+      <div class="row top"><h2>Guest list</h2><div class="row"><button id="refresh">Refresh</button><button id="print">Print</button><button class="main" id="csv">Download for Excel</button></div></div>
+      <div class="nums"><div><b id="nYes">0</b>attending</div><div><b id="nNo">0</b>unable to attend</div><div><b id="nNeeds">0</b>attending with dietary or access needs</div></div>
+      <div class="row filters"><label>Search<input id="q" type="search" placeholder="Name, organisation or email"></label><label>Show<select id="f"><option value="all">Everyone</option><option value="Attending">Attending</option><option value="Unable to attend">Unable to attend</option><option value="needs">With dietary or access needs</option><option value="old">Earlier replies, since changed</option></select></label></div>
+      <div id="guestList"></div>
+    </section>
+    <section id="tributes" role="tabpanel" aria-labelledby="t-tributes" hidden>
+      <div class="row top"><div><h2>Tributes</h2><p class="soft">Nothing appears on the website until you choose “Show on website”.</p></div><button id="csvT">Download for Excel</button></div>
+      <div id="tributeList"></div>
+    </section>
+    <section id="pictures" role="tabpanel" aria-labelledby="t-pictures" hidden>
+      <h2>Pictures</h2><p class="soft">Use JPG or PNG, any size or shape. Each picture is fitted to its box for you. Changes appear on the website straight away. Only use pictures InfraCredit has the right to use.</p>
+      <div class="cards" id="mainPics"></div>
+      <h2 style="margin-top:34px">Event photos</h2><p class="soft">An event appears on the website once it has both a photo and a title.</p>
+      <div class="cards" id="eventPics"></div>
+    </section>
+    <section id="details" role="tabpanel" aria-labelledby="t-details" hidden>
+      <div class="panel"><h2>Event details</h2><p class="soft" style="margin:4px 0 18px">Empty boxes are left off the website. An empty venue shows “To be confirmed”.</p>
+      <form id="detailForm">
+        <label>Venue<input id="venue" maxlength="160"></label><label>Address<input id="address" maxlength="240"></label>
+        <label>Kindly reply by<input id="replyBy" maxlength="80" placeholder="Thursday, 7 January 2027"></label><label>Contact for questions<input id="contact" maxlength="160" placeholder="Name and phone number"></label>
+        <label>Caption on the landing picture<input id="heroCaption" maxlength="160"></label>
+        <label class="tick"><input type="checkbox" id="showStatements"> Show the statements by Sanjeev Gupta and Daniel Mueller in Tributes</label>
+        <div><button class="main">Save details</button></div>
+      </form></div>
+    </section>
+  </main>
+</div>
+<dialog id="ask" aria-labelledby="askText"><p id="askText"></p><div class="row"><button id="askNo">Cancel</button><button class="risk" id="askYes">Delete</button></div></dialog>
+<dialog id="fit" aria-labelledby="fitTitle"><h2 id="fitTitle">Fit the picture</h2><p class="soft">This is the part that will show on the website. Drag to move it, or use the arrow keys.</p>
+  <canvas id="fitBox" tabindex="0" aria-label="Picture position"></canvas>
+  <label>Zoom<input id="fitZoom" type="range" min="1" max="3" step="0.02" value="1"></label><p id="fitSmall" hidden>This picture is small, so it may look blurry on the website. Use a larger one if you can.</p>
+  <div class="row"><button id="fitNo">Cancel</button><button class="main" id="fitYes">Use this picture</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>

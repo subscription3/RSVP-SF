@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<script>
+// Links in the staff invitation and password emails open the home page. Send them to the staff page.
+{ const t = (location.hash + '&' + location.search).match(/(invite|recovery|confirmation)_token=[^&#]+/); if (t) location.replace('/admin.html#' + t[0]); }
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celebrating Chinua Azubike</title>
+<meta name="description" content="RSVP for the send-forth evening in honour of Chinua Azubike, pioneer MD/CEO of InfraCredit. Monday, 11 January 2027, 4:30 to 8:00 p.m. WAT.">
+<meta property="og:title" content="Celebrating Chinua Azubike">
+<meta property="og:description" content="Monday, 11 January 2027, 4:30 to 8:00 p.m. WAT. Kindly RSVP.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#013370">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* InfraCredit palette, measured from infracredit.ng */
+:root{--navy:#013370;--cyan:#0098c2;--green:#20a27e;--brand:linear-gradient(90deg,var(--cyan),var(--green));--ink:#14243a;--soft:#4c5c70;--grey:#f3f3f3;--line:#d5dce4;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;color:var(--navy);text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:23px}p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,7vw,100px) var(--gut)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:99px;background:var(--brand);color:#fff;font:700 19px Roboto,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--navy);box-shadow:inset 0 0 0 2px #fff}:focus-visible{outline:3px solid #36a9e0;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+html{scroll-padding-top:84px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px 28px;height:84px;padding:0 var(--gut);background:#fff;border-bottom:1px solid var(--line)}
+.top img{display:block;height:54px;width:auto;max-width:200px;object-fit:contain;object-position:left}.top nav{display:flex;align-self:stretch;gap:clamp(16px,2.3vw,32px);margin-left:auto}.top nav a{display:flex;align-items:center;font-size:17px;font-weight:500;text-decoration:none;border-block:4px solid transparent}
+.top nav a:hover{color:#00708f}.top nav a[aria-current]{color:var(--navy);font-weight:700;border-bottom-color:var(--cyan)}.top .btn{min-height:44px;padding:8px 26px;font-size:18.7px}
+main h2:focus{outline:0}
+.invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.say{position:relative;overflow:hidden;background:var(--navy);color:#fff;display:flex;flex-direction:column;gap:0;padding:clamp(36px,4.5vw,64px) clamp(20px,4.5vw,64px) clamp(32px,4vw,56px) var(--gut)}
+.scene{position:relative;flex:none;aspect-ratio:5/2;margin:0 calc(clamp(20px,4.5vw,64px)*-1) 0 calc(var(--gut)*-1)}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 42%}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#013370,#01337000 26%,#01337000 62%,#013370d9),linear-gradient(90deg,#01337059,#20a27e40)}
+.scene figcaption{position:absolute;z-index:1;left:var(--gut);right:16px;bottom:8px;padding:0;font-size:14px;color:#fff}
+.who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,2.5vw,36px);align-items:start}#portrait{display:block;width:clamp(150px,15vw,200px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px;border:4px solid #fff;background:var(--navy)}
+div#portrait{display:grid;place-content:center;text-align:center;padding:12px;border:2px dashed #fff;font-size:16px;line-height:1.35}
+.say h1{font-size:clamp(36px,3.7vw,50px);line-height:1.08;color:#fff;margin:12px 0 18px}.say p{font-size:19px;max-width:26em}.who{padding-bottom:20px}
+.facts{margin:0}.facts>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid #ffffff40}.facts>div:first-child{padding-top:20px}.facts dt{color:#cfe3f5;font-size:16px;line-height:1.6}.facts dd{margin:0;font-size:18px;font-weight:700}.facts small{display:block;font-size:16px;font-weight:400}
+.cal{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.cal a,.link{display:inline-flex;align-items:center;min-height:44px;font:500 16px Roboto,Arial,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0;cursor:pointer}
+.reply{padding:clamp(32px,4vw,56px) var(--gut) clamp(36px,4vw,56px) clamp(20px,4.5vw,64px)}.reply h2{font-size:clamp(28px,3vw,36px)}.reply .lead{margin-top:8px;color:var(--soft)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-top:22px}.wide{grid-column:1/-1}
+label,legend,summary{font-weight:500;font-size:16px;padding:0}label span,summary span{font-weight:400;color:var(--soft)}
+input:not([type=radio],[type=checkbox]),textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 14px;border:1px solid #75869a;border-radius:8px;background:#fff;color:var(--ink);font:400 17px Roboto,Arial,sans-serif}
+textarea{min-height:110px;resize:vertical}[aria-invalid=true]:not(fieldset){border:2px solid #b3201b!important}
+.err{color:#a31a16;font-size:15px;font-weight:500;margin-top:5px}
+fieldset{border:0;margin:0;padding:0}.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pick label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1px solid #75869a;border-radius:8px;cursor:pointer;line-height:1.25}
+.pick label:has(:checked){background:var(--navy);border-color:var(--navy);color:#fff}input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:var(--cyan)}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:#00607a;text-decoration:underline;text-underline-offset:4px}
+.tick{display:flex;gap:12px;font-weight:400;padding:12px 0 4px}.trap{position:absolute;left:-9999px}
+.note{font-size:15px;color:var(--soft)}.warn{background:#fff3c9;color:#493900;padding:10px 16px;border-radius:8px;font-size:16px;margin-top:16px}
+form .btn{width:100%}.btn:disabled{opacity:.6;cursor:wait}
+#done{outline:0}#done h2{margin-bottom:16px}#done p+p{margin-top:12px}
+@media(max-width:820px){.invite{grid-template-columns:minmax(0,1fr)}.say{padding-right:var(--gut);}.scene{margin-right:calc(var(--gut)*-1)}.reply{padding-left:var(--gut)}}
+@media(max-width:900px){html{scroll-padding-top:115px}.top{flex-wrap:wrap;height:auto;padding-top:10px;justify-content:space-between}.top img{height:46px}.top nav{order:3;width:100%;height:46px;margin:0;justify-content:space-between;gap:10px}.top nav a:first-child{display:none}}
+@media(max-width:420px){.top nav a{font-size:15px}}
+@media(max-width:560px){.who{grid-template-columns:minmax(0,1fr)}#portrait{order:-1}}
+@media(max-width:460px){form,.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="top" id="top"><a href="#home" aria-label="Home"><img src="logo.png" alt="InfraCredit, Securing Infrastructure Finance" width="654" height="203"></a>
+  <nav aria-label="Sections"><a href="#home">Home</a><a href="#journey">Journey</a><a href="#achievements">Achievements</a><a href="#tributes">Tributes</a><a href="#programme">Programme</a></nav>
+  <a class="btn" href="#rsvp">RSVP</a></div>
+<main>
+<div class="invite" id="home">
+<header class="say">
+  <div class="who"><div>
+    <p>You are invited to an evening</p>
+    <h1>Celebrating Chinua Azubike</h1>
+    <p>Join us for the send-forth of InfraCredit’s pioneer MD/CEO, with his colleagues, clients and partners.</p></div>
+    <img id="portrait" hidden alt="Chinua Azubike">
+  </div>
+  <figure class="scene"><img class="photo" src="hero.jpg" alt="Aerial view of the Shiroro hydropower plant beside the river"><figcaption id="heroCap">Shiroro hydropower plant, Niger State</figcaption></figure>
+  <div>
+    <dl class="facts">
+      <div><dt>Date</dt><dd>Monday, 11 January 2027</dd></div>
+      <div><dt>Time</dt><dd>4:30 to 8:00 p.m. WAT<small>Welcome cocktails from 4:30</small></dd></div>
+      <div><dt>Venue</dt><dd id="venue">To be confirmed</dd></div>
+      <div id="askRow" hidden><dt>Questions</dt><dd id="ask"></dd></div>
+    </dl>
+    <div class="cal"><a class="gcal" href="#rsvp" target="_blank" rel="noopener">Add to Google Calendar</a><button class="link ics" type="button">Apple or Outlook calendar</button></div>
+  </div>
+</header>
+<section class="reply" id="rsvp">
+    <div id="ask-form">
+      <h2>RSVP</h2>
+      <p class="lead" id="byRow" hidden>Kindly reply by <b id="by"></b>.</p>
+      <p class="warn" id="preview" hidden>Preview. This page is not collecting replies yet.</p>
+      <form name="rsvp" id="form" method="POST" novalidate>
+        <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="120"></div>
+        <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+        <div><label for="org">Organisation</label><input id="org" name="organisation" autocomplete="organization" maxlength="160"></div>
+        <div><label for="role">Designation <span>(optional)</span></label><input id="role" name="designation" autocomplete="organization-title" maxlength="120"></div>
+        <fieldset class="wide" id="attendance"><legend>Will you attend?</legend>
+          <div class="pick"><label><input type="radio" name="attendance" value="Attending" id="yes"> Yes, I will attend</label><label><input type="radio" name="attendance" value="Unable to attend" id="no"> No, I am unable to attend</label></div>
+        </fieldset>
+        <div class="wide" id="needsRow"><label for="needs">Dietary or access needs <span>(optional)</span></label><input id="needs" name="needs" maxlength="300"></div>
+        <div class="wide"><button class="btn" id="send">Send my reply</button><p class="err" id="fail" role="alert" hidden></p></div>
+        <p class="note wide">InfraCredit will use these details to plan the evening.</p>
+      </form>
+    </div>
+    <div id="done" tabindex="-1" hidden>
+      <h2 id="doneTitle"></h2><p id="doneText"></p>
+      <p class="warn" id="donePreview" hidden>Preview only. This reply was not sent or saved.</p>
+      <div class="cal" id="doneCal"><a class="gcal" href="#rsvp" target="_blank" rel="noopener">Add to Google Calendar</a><button class="link ics" type="button">Apple or Outlook calendar</button></div>
+      <p><a class="link" href="#tributes">Leave a tribute for Chinua</a></p>
+      <p><button class="link" type="button" id="again">Reply for another guest</button></p>
+    </div>
+</section>
+</div>
+
+<style>
+#journey .in>p{margin-top:14px;max-width:40em}.path{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3.5vw,48px)}
+.path li{border-top:4px solid var(--cyan);padding-top:18px}.path li:nth-child(n+4){border-color:var(--green)}.path b{display:block;color:#00708f;font-size:17px}.path li:nth-child(n+4) b{color:#14744f}.path h3{margin:4px 0 8px}
+.src{font-size:15px;color:var(--soft)}#journey .in>.src{margin-top:36px;max-width:none}
+@media(max-width:860px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.path{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="band" id="journey"><div class="in">
+  <h2>His journey</h2>
+  <p>A lawyer by training and a financier by practice, Chinua Azubike was InfraCredit’s first employee and led it for ten years.</p>
+  <ol class="path">
+    <li><b>Education</b><h3>Law, then finance</h3>Law at the University of Lagos, and an MSc in Finance and Financial Law from the University of London.</li>
+    <li><b>Early career</b><h3>Capital markets</h3>Investment banking, then managing director of a corporate finance advisory firm in Lagos.</li>
+    <li><b>Before the launch</b><h3>Project lead</h3>Worked with GuarantCo and the Nigeria Sovereign Investment Authority to set up a new credit enhancement facility.</li>
+    <li><b>2017</b><h3>Pioneer MD/CEO</h3>The facility became InfraCredit, Nigeria’s first AAA-rated institution of its kind, with Chinua at its head.</li>
+    <li><b>2018</b><h3>In the classroom at Harvard</h3>Harvard Business School published a case study on the work, the first of two used in its MBA programme.</li>
+    <li><b>2025 to 2027</b><h3>A public company</h3>InfraCredit listed on NASD in 2025. He completes the maximum ten-year term on 11 January 2027.</li>
+  </ol>
+  <p class="src">Sources: <a href="https://infracredit.ng/board/chinua-azubike/" target="_blank" rel="noopener">InfraCredit profile</a> and <a href="https://www.sbs.ox.ac.uk/about-us/people/chinua-azubike" target="_blank" rel="noopener">Saïd Business School, Oxford</a></p>
+</div></section>
+
+<style>
+#moments{background:var(--grey)}#moments .in>p{margin-top:14px;max-width:38em}
+#shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px;margin-top:40px}
+#shots figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#shots button{display:block;width:100%;padding:0;border:0;background:var(--navy);cursor:zoom-in}#shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
+#shots button:focus-visible{outline-offset:-5px}.blank{aspect-ratio:3/2;display:grid;place-content:center;text-align:center;padding:20px;background:linear-gradient(135deg,#00708f,#147a5e);color:#fff;font-size:16px}.blank b{font-size:19px}
+figcaption{padding:20px 22px 24px}figcaption span{font-weight:700;color:#00708f}figcaption h3{font-size:20px;margin:4px 0 8px}
+#zoom{border:0;padding:0;border-radius:12px;max-width:min(1100px,94vw);background:#fff;color:var(--ink)}#zoom::backdrop{background:#011d42e6}#zoom img{display:block;max-width:100%;max-height:76vh;margin:auto}
+#zoom div{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px 20px}
+</style>
+<section class="band" id="moments"><div class="in">
+  <h2>Moments along the way</h2><p>Signings, listings and partnerships from his ten years.</p>
+  <div id="shots"></div>
+</div></section>
+<dialog id="zoom" aria-labelledby="zoomText"><img id="zoomImg" alt=""><div><span id="zoomText"></span><button class="link" type="button" id="zoomClose">Close</button></div></dialog>
+
+<style>
+#achievements{background:var(--navy);color:#fff}#achievements h2,#achievements h3{color:#fff}#achievements .in>p{max-width:38em;margin-top:14px;color:#d6e4f2}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin:40px 0 56px;padding:clamp(24px,3.5vw,44px);border-radius:16px;background:linear-gradient(135deg,#00708f,#147a5e)}.figs b{display:block;font-size:clamp(28px,3.9vw,50px);line-height:1;margin-bottom:10px}
+.years{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:2px solid #36a9e0}.years li{padding-top:18px}.years b{display:block;font-size:22px}
+#achievements .in>.src{margin-top:40px;max-width:none}
+@media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.years{grid-template-columns:minmax(0,1fr);gap:0}.years li{display:grid;grid-template-columns:72px minmax(0,1fr);padding:14px 0;border-bottom:1px solid #ffffff2e}}
+</style>
+<section class="band" id="achievements"><div class="in">
+  <h2>Achievements under his leadership</h2>
+  <p>What InfraCredit has done with its clients, partners and people since 2017.</p>
+  <div class="figs">
+    <div><b>₦426bn</b>of infrastructure debt supported through guarantees</div>
+    <div><b>29</b>Nigerian infrastructure businesses brought to financial close</div>
+    <div><b>Zero</b>losses across the guarantee portfolio</div>
+    <div><b>20</b>pension fund administrators brought into the market</div>
+    <div><b>100,000+</b>direct and indirect jobs</div>
+    <div><b>5 million+</b>people with better access to clean power from hydro</div>
+  </div>
+  <h3>Firsts for Nigeria</h3>
+  <ol class="years">
+    <li><b>2017</b>10-year corporate infrastructure bond</li>
+    <li><b>2019</b>Corporate green bond</li>
+    <li><b>2021</b>20-year corporate infrastructure bond</li>
+    <li><b>2022</b>Blended, green-certified debt issue in naira</li>
+    <li><b>2024</b>Blended green Ijara Sukuk</li>
+  </ol>
+  <p class="src">Source: <a href="https://infracredit.ng/infracredit-announces-leadership-transition-as-pioneer-md-ceo-completes-ten-year-tenure/" target="_blank" rel="noopener">InfraCredit leadership announcement, 18 December 2026</a></p>
+</div></section>
+
+<style>
+#tributes .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px clamp(32px,6vw,88px);align-items:start}#tributes .lead{margin-top:14px;max-width:34em}
+#wall{display:grid;gap:0;margin-top:28px}#wall blockquote{margin:0;padding:24px 0;border-top:1px solid var(--line)}#wall p{font-size:22px;line-height:1.4;color:var(--navy);white-space:pre-line;overflow-wrap:anywhere}#wall footer{all:unset;display:block;margin-top:10px;font-size:16px;color:var(--soft)}#wall footer b{color:var(--ink)}
+.card{background:var(--grey);padding:clamp(22px,3.5vw,40px);border-radius:16px}.card form{margin-top:18px}.card textarea{min-height:150px}
+#t-done{outline:0}#t-done p{margin-top:12px}
+@media(max-width:860px){#tributes .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tributes"><div class="in">
+  <div>
+    <h2>Tributes</h2>
+    <p class="lead">Messages of appreciation from the people who have worked with him.</p>
+    <div id="wall"></div>
+    <p class="src" id="statementSrc" hidden>The statements from InfraCredit’s Board and management are from <a href="https://infracredit.ng/infracredit-announces-leadership-transition-as-pioneer-md-ceo-completes-ten-year-tenure/" target="_blank" rel="noopener">InfraCredit’s announcement, 18 December 2026</a>.</p>
+  </div>
+  <div class="card">
+    <div id="t-ask">
+      <h3>Leave a tribute</h3>
+      <p class="note">InfraCredit reads each tribute before it is shown here.</p>
+      <p class="warn" id="t-preview" hidden>Preview. Tributes are not being collected yet.</p>
+      <form name="tribute" id="t-form" method="POST" novalidate>
+        <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <div><label for="t-name">Full name</label><input id="t-name" name="name" autocomplete="name" maxlength="120"></div>
+        <div><label for="t-org">Organisation or role</label><input id="t-org" name="organisation" autocomplete="organization" maxlength="160"></div>
+        <div class="wide"><label for="t-text">Your tribute</label><textarea id="t-text" name="tribute" maxlength="1500" placeholder="A memory, a thank you or a good wish"></textarea></div>
+        <div class="wide"><label class="tick"><input type="checkbox" id="t-ok" name="may-share" value="Yes"> InfraCredit may show my name and tribute on this page and at the event</label></div>
+        <div class="wide"><button class="btn" id="t-send">Send my tribute</button><p class="err" id="t-fail" role="alert" hidden></p></div>
+      </form>
+    </div>
+    <div id="t-done" tabindex="-1" hidden>
+      <h3>Thank you. Your tribute has been received.</h3>
+      <p id="t-shown"></p>
+      <p class="warn" id="t-donePreview" hidden>Preview only. This tribute was not sent or saved.</p>
+      <p><button class="link" type="button" id="t-again">Leave another tribute</button></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#programme{background:var(--grey)}#programme .in>p{margin-top:14px;max-width:38em}.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,88px);margin-top:44px}
+.prog ol{list-style:none;margin:16px 0 0;padding:0}.prog li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+time{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}.prog .big{font-weight:700}.prog small{display:block;font-size:15px;color:var(--soft);font-weight:400}
+@media(max-width:760px){.prog{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="programme"><div class="in">
+  <h2>The evening</h2><p>All times are p.m., West Africa Time. The programme may change slightly before the day.</p>
+  <div class="prog">
+    <div><h3>Welcome and reflection</h3><ol>
+      <li class="big"><time>4:30 – 5:15</time><div>Welcome cocktails and networking<small>Arrival, registration and photography</small></div></li>
+      <li><time>5:15 – 5:20</time><div>Opening remarks and introduction</div></li>
+      <li><time>5:20 – 5:30</time><div>Welcome remarks and recognition of distinguished guests</div></li>
+      <li><time>5:30 – 5:40</time><div>Commemorative video</div></li>
+      <li><time>5:40 – 5:55</time><div>Tributes from the Board and Management</div></li>
+      <li><time>5:55 – 6:10</time><div>Tributes and goodwill messages from clients, partners and stakeholders</div></li>
+      <li><time>6:10 – 6:20</time><div>Staff tributes and reflections</div></li>
+      <li class="big"><time>6:20 – 6:35</time><div>In conversation with Chinua Azubike<small>Leadership, legacy and the future</small></div></li>
+    </ol></div>
+    <div><h3>Dinner and farewell</h3><ol>
+      <li class="big"><time>6:35 – 7:15</time><div>Dinner, live music and networking</div></li>
+      <li><time>7:15 – 7:25</time><div>Presentation of commemorative gifts</div></li>
+      <li class="big"><time>7:25 – 7:40</time><div>Farewell address by Chinua Azubike</div></li>
+      <li><time>7:40 – 7:45</time><div>Celebratory toast</div></li>
+      <li><time>7:45 – 7:50</time><div>Closing remarks and vote of thanks</div></li>
+      <li><time>7:50 – 8:00</time><div>Group photography and departure</div></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<style>
+/* Section backgrounds */
+.reply{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 420%22 width=%221440%22 height=%22420%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22none%22 stroke=%22%230098c2%22 stroke-opacity=%220.22%22 stroke-width=%222%22 d=%22M-20 60C260 -30 420 190 760 90S1180 10 1460 120M-20 86C260 0 420 212 760 115S1180 40 1460 142M-20 112C260 30 420 234 760 140S1180 70 1460 164M-20 138C260 60 420 256 760 165S1180 100 1460 186M-20 164C260 90 420 278 760 190S1180 130 1460 208M-20 190C260 120 420 300 760 215S1180 160 1460 230M-20 216C260 150 420 322 760 240S1180 190 1460 252M-20 242C260 180 420 344 760 265S1180 220 1460 274M-20 268C260 210 420 366 760 290S1180 250 1460 296M-20 294C260 240 420 388 760 315S1180 280 1460 318M-20 320C260 270 420 410 760 340S1180 310 1460 340M-20 346C260 300 420 432 760 365S1180 340 1460 362%22/%3E%3C/svg%3E") right bottom/170% min(34%,300px) no-repeat,linear-gradient(160deg,#fff 45%,#dff1f6)}.reply form input,.reply .pick label{background-color:#fff}
+#journey{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 300%22 width=%221600%22 height=%22300%22 %3E%3Cg fill=%22none%22 stroke=%22%230a6f96%22 stroke-linejoin=%22round%22%3E%3Cpath stroke-width=%222.4%22 d=%22M56 300L87 90H93L124 300M54 119H126M44 147H136M54 174H126M90 90L77 142L107 174L68 206L116 237L60 268L124 300M400 300L427 110H433L460 300M398 137H462M388 161H472M398 186H462M430 110L418 158L446 186L411 214L453 243L403 272L460 300M737 300L767 95H773L803 300M735 124H805M725 150H815M735 177H805M770 95L757 146L787 177L749 208L795 238L741 269L803 300M1080 300L1107 110H1113L1140 300M1078 137H1142M1068 161H1152M1078 186H1142M1110 110L1098 158L1126 186L1091 214L1133 243L1083 272L1140 300M1416 300L1447 90H1453L1484 300M1414 119H1486M1404 147H1496M1414 174H1486M1450 90L1437 142L1467 174L1428 206L1476 237L1420 268L1484 300%22/%3E%3Cpath stroke-width=%221.3%22 d=%22M-286 119Q-116 163 54 119Q226 172 398 137Q566 174 735 124Q906 174 1078 137Q1246 172 1414 119Q1584 163 1754 119M-214 119Q-44 163 126 119Q294 172 462 137Q634 174 805 124Q974 174 1142 137Q1314 172 1486 119Q1656 163 1826 119M-296 147Q-126 191 44 147Q216 198 388 161Q557 200 725 150Q897 200 1068 161Q1236 198 1404 147Q1574 191 1744 147M-204 147Q-34 191 136 147Q304 198 472 161Q643 200 815 150Q983 200 1152 161Q1324 198 1496 147Q1666 191 1836 147M-286 174Q-116 218 54 174Q226 224 398 186Q566 226 735 177Q906 226 1078 186Q1246 224 1414 174Q1584 218 1754 174M-214 174Q-44 218 126 174Q294 224 462 186Q634 226 805 177Q974 226 1142 186Q1314 224 1486 174Q1656 218 1826 174%22/%3E%3C/g%3E%3C/svg%3E") center bottom/max(1100px,100%) auto no-repeat,linear-gradient(#fff,#d5edf5);padding-bottom:clamp(230px,21vw,330px)}
+#moments{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 120%22 width=%22180%22 height=%22120%22 %3E%3Cg fill=%22none%22 stroke=%22%2336a9e0%22 stroke-opacity=%22.28%22%3E%3Cpath stroke-width=%221.6%22 d=%22M30 12H168L150 102H12z%22/%3E%3Cpath stroke-width=%22.8%22 d=%22M64 12L46 102M99 12L81 102M133 12L115 102M24 42H162M18 72H156%22/%3E%3C/g%3E%3C/svg%3E") 0 0/150px auto,linear-gradient(135deg,#013370,#00708f 55%,#147a5e);color:#fff}#moments h2{color:#fff}#shots figure{color:var(--ink)}
+#achievements{background:linear-gradient(#013370e0,#013370b0 50%,#013370d0),url(hero.jpg) center/cover}
+#tributes{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1440 420%22 width=%221440%22 height=%22420%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22none%22 stroke=%22%2320a27e%22 stroke-opacity=%220.3%22 stroke-width=%222%22 d=%22M-20 60C260 -30 420 190 760 90S1180 10 1460 120M-20 86C260 0 420 212 760 115S1180 40 1460 142M-20 112C260 30 420 234 760 140S1180 70 1460 164M-20 138C260 60 420 256 760 165S1180 100 1460 186M-20 164C260 90 420 278 760 190S1180 130 1460 208M-20 190C260 120 420 300 760 215S1180 160 1460 230M-20 216C260 150 420 322 760 240S1180 190 1460 252M-20 242C260 180 420 344 760 265S1180 220 1460 274M-20 268C260 210 420 366 760 290S1180 250 1460 296M-20 294C260 240 420 388 760 315S1180 280 1460 318M-20 320C260 270 420 410 760 340S1180 310 1460 340M-20 346C260 300 420 432 760 365S1180 340 1460 362%22/%3E%3C/svg%3E") center bottom/130% min(36%,330px) no-repeat,linear-gradient(200deg,#d3efe4,#fff 48%,#dff1f6)}#tributes .card{background:#fff;box-shadow:0 18px 50px -24px #01337066}
+#programme{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 360%22 width=%221600%22 height=%22360%22 %3E%3Cpath fill=%22%23012550%22 d=%22M0 320V232H44V320zM44 320V243H98V320zM104 320V206H168V320zM180 320V252H234V320zM246 320V155H290V320zM296 320V194H360V320zM366 320V266H430V320zM442 320V172H486V320zM498 320V227H552V320zM564 320V152H628V320zM634 320V173H678V320zM678 320V270H722V320zM734 320V218H778V320z%22/%3E%3Cpath fill=%22%23ffe2a3%22 d=%22M8 244h5v7h-5zM34 244h5v7h-5zM8 260h5v7h-5zM34 276h5v7h-5zM21 292h5v7h-5zM34 292h5v7h-5zM65 255h5v7h-5zM52 271h5v7h-5zM65 271h5v7h-5zM78 271h5v7h-5zM52 287h5v7h-5zM65 303h5v7h-5zM112 218h5v7h-5zM125 218h5v7h-5zM138 218h5v7h-5zM151 234h5v7h-5zM112 250h5v7h-5zM138 250h5v7h-5zM112 266h5v7h-5zM138 266h5v7h-5zM112 282h5v7h-5zM125 282h5v7h-5zM151 282h5v7h-5zM201 264h5v7h-5zM188 280h5v7h-5zM214 280h5v7h-5zM188 296h5v7h-5zM214 296h5v7h-5zM254 167h5v7h-5zM254 183h5v7h-5zM254 199h5v7h-5zM280 199h5v7h-5zM254 215h5v7h-5zM267 215h5v7h-5zM280 215h5v7h-5zM267 231h5v7h-5zM254 247h5v7h-5zM267 247h5v7h-5zM280 247h5v7h-5zM254 263h5v7h-5zM280 279h5v7h-5zM280 295h5v7h-5zM317 206h5v7h-5zM330 206h5v7h-5zM343 206h5v7h-5zM304 222h5v7h-5zM330 222h5v7h-5zM343 222h5v7h-5zM304 238h5v7h-5zM343 238h5v7h-5zM304 254h5v7h-5zM317 254h5v7h-5zM330 254h5v7h-5zM304 270h5v7h-5zM317 270h5v7h-5zM343 270h5v7h-5zM317 286h5v7h-5zM343 302h5v7h-5zM374 278h5v7h-5zM374 294h5v7h-5zM387 294h5v7h-5zM400 294h5v7h-5zM413 294h5v7h-5zM450 184h5v7h-5zM476 184h5v7h-5zM450 200h5v7h-5zM463 248h5v7h-5zM476 248h5v7h-5zM450 280h5v7h-5zM532 239h5v7h-5zM506 271h5v7h-5zM532 271h5v7h-5zM532 287h5v7h-5zM506 303h5v7h-5zM598 164h5v7h-5zM611 164h5v7h-5zM585 180h5v7h-5zM585 196h5v7h-5zM598 196h5v7h-5zM572 212h5v7h-5zM611 228h5v7h-5zM585 244h5v7h-5zM611 244h5v7h-5zM585 260h5v7h-5zM598 260h5v7h-5zM585 276h5v7h-5zM598 276h5v7h-5zM611 276h5v7h-5zM598 292h5v7h-5zM668 185h5v7h-5zM642 201h5v7h-5zM655 233h5v7h-5zM642 249h5v7h-5zM655 249h5v7h-5zM668 265h5v7h-5zM655 281h5v7h-5zM668 281h5v7h-5zM655 297h5v7h-5zM699 282h5v7h-5zM712 282h5v7h-5zM755 230h5v7h-5zM755 262h5v7h-5zM768 278h5v7h-5z%22/%3E%3Cpath fill=%22none%22 stroke=%22%239fe0dc%22 stroke-opacity=%22.75%22 stroke-width=%222%22 d=%22M1180 62L820 268M1180 62L1540 268M1180 77L886 268M1180 77L1474 268M1180 92L952 268M1180 92L1408 268M1180 107L1018 268M1180 107L1342 268M1180 122L1084 268M1180 122L1276 268%22/%3E%3Cpath fill=%22%23012550%22 d=%22M1172 40h16l12 290h-40zM740 268H1600V282H740zM860 282h20v46h-20zM1010 282h20v46h-20zM1340 282h20v46h-20zM1490 282h20v46h-20z%22/%3E%3Cg fill=%22%23ffe2a3%22%3E%3Ccircle cx=%22800%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%22856%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%22912%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%22968%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221024%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221080%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221136%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221192%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221248%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221304%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221360%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221416%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221472%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221528%22 cy=%22262%22 r=%223%22/%3E%3Ccircle cx=%221584%22 cy=%22262%22 r=%223%22/%3E%3C/g%3E%3Cpath fill=%22%2301204a%22 d=%22M0 318H1600V360H0z%22/%3E%3Cpath stroke=%22%23ffe2a3%22 stroke-opacity=%22.5%22 stroke-width=%222%22 d=%22M60 332h70M210 344h90M420 334h60M640 346h80M900 334h70M1120 344h120M1330 334h60M1480 346h80%22/%3E%3C/svg%3E") center bottom/max(1100px,100%) auto no-repeat,linear-gradient(#013370,#075f88 62%,#2a9d93);color:#fff;padding-bottom:clamp(250px,24vw,400px)}#programme h2{color:#fff}
+@media(max-width:820px){.reply{background:linear-gradient(160deg,#fff 45%,#dff1f6)}#programme{background-position:74% bottom,0 0}}
+.prog{gap:28px}.prog>div{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,2.8vw,36px)}
+</style>
+</main>
+<style>
+.foot{background:var(--navy);color:#fff;padding:32px var(--gut)}.foot .in{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+</style>
+<footer class="foot"><div class="in"><span>InfraCredit. Send-forth for Chinua Azubike, 11 January 2027</span><a class="btn" href="#rsvp">RSVP</a></div></footer>
+
+<script>
+(async () => {
+const $ = id => document.getElementById(id), form = $('form'), preview = window.PREVIEW;
+$('preview').hidden = $('t-preview').hidden = !preview;
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+let venueText = 'Venue to be confirmed';
+
+// Wording, pictures and approved tributes come from the staff page (/admin).
+const show = d => {
+  const src = slot => d.images[slot] && (preview ? d.images[slot] : '/api/image/' + slot + '?v=' + d.images[slot]);
+  if (d.venue) {
+    $('venue').textContent = d.venue;
+    if (d.address) $('venue').append(make('small', d.address));
+    venueText = [d.venue, d.address].filter(Boolean).join(', ');
+  }
+  if (d.replyBy) { $('by').textContent = d.replyBy; $('byRow').hidden = false; }
+  if (d.contact) { $('ask').textContent = d.contact; $('askRow').hidden = false; }
+  if (src('logo')) document.querySelector('.top img').src = src('logo');
+  if (src('hero')) {
+    const h = document.querySelector('.photo'); h.src = src('hero'); h.alt = d.heroCaption; h.style.objectPosition = 'center';
+    $('achievements').style.backgroundImage = 'linear-gradient(#013370e0,#013370b0 50%,#013370d0),url("' + src('hero') + '")';
+  }
+  $('heroCap').textContent = d.heroCaption;
+  if (src('portrait')) { $('portrait').src = src('portrait'); $('portrait').hidden = false; }
+  else if (preview) { const p = make('div', 'Portrait of Chinua to be added'); p.id = 'portrait'; $('portrait').replaceWith(p); }
+  d.moments.forEach((m, i) => {
+    const url = src('photo-' + (i + 1));
+    if (!m.title || !url && !preview) return;
+    const fig = make('figure'), cap = make('figcaption');
+    cap.append(make('span', m.year), make('h3', m.title), make('div', m.text));
+    if (url) {
+      const btn = make('button'), img = make('img'); btn.type = 'button'; btn.setAttribute('aria-label', 'Enlarge photo: ' + m.title);
+      img.src = url; img.alt = m.title; btn.append(img); fig.append(btn);
+      btn.onclick = () => { $('zoomImg').src = url; $('zoomImg').alt = m.title; $('zoomText').textContent = [m.year, m.title].filter(Boolean).join('. '); $('zoom').showModal(); };
+    } else { const b = make('div', '', 'blank'); b.append(make('b', 'Photo to be added')); fig.append(b); }
+    fig.append(cap); $('shots').append(fig);
+  });
+  $('moments').hidden = !$('shots').children.length;
+  for (const t of [...d.statements, ...d.tributes]) {
+    const q = make('blockquote'), by = make('footer');
+    by.append(make('b', t.name), t.role ? ', ' + t.role : ''); q.append(make('p', '“' + t.text + '”'), by); $('wall').append(q);
+  }
+  $('statementSrc').hidden = !d.statements.length;
+};
+
+$('zoomClose').onclick = () => $('zoom').close();
+$('zoom').onclick = e => { if (e.target === $('zoom')) $('zoom').close(); };
+
+const title = 'Send-forth for Chinua Azubike', from = '20270111T153000Z', to = '20270111T190000Z';
+const calendar = () => { for (const a of document.querySelectorAll('.gcal'))
+  a.href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({action: 'TEMPLATE', text: title, dates: from + '/' + to, location: venueText}); };
+calendar();
+const esc = s => s.replace(/[\\,;]/g, '\\$&');
+for (const b of document.querySelectorAll('.ics')) b.onclick = () => {
+  const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//InfraCredit//Send-forth//EN', 'BEGIN:VEVENT', 'UID:sendforth-20270111@infracredit', 'DTSTAMP:20270101T000000Z',
+    'DTSTART:' + from, 'DTEND:' + to, 'SUMMARY:' + esc(title), 'LOCATION:' + esc(venueText), 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], {type: 'text/calendar'}));
+  a.href = url; a.download = 'chinua-azubike-send-forth.ics'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
+const sync = () => { $('needsRow').hidden = $('no').checked; };
+form.addEventListener('change', sync);
+
+const mark = (el, msg) => {
+  const id = el.id + '-err'; $(id)?.remove();
+  el.setAttribute('aria-invalid', !!msg);
+  if (!msg) { el.removeAttribute('aria-describedby'); return true; }
+  const p = document.createElement('p'); p.className = 'err'; p.id = id; p.textContent = msg;
+  el.tagName === 'FIELDSET' ? el.append(p) : el.after(p);
+  el.setAttribute('aria-describedby', id); return false;
+};
+const checks = {
+  name: () => $('name').value.trim() ? '' : 'Please enter your full name.',
+  email: () => $('email').value.trim() && $('email').validity.valid ? '' : 'Please enter a valid email address.',
+  org: () => $('org').value.trim() ? '' : 'Please enter your organisation.',
+  attendance: () => $('yes').checked || $('no').checked ? '' : 'Please choose one.'
+};
+for (const id in checks) $(id).addEventListener(id === 'attendance' ? 'change' : 'input', () => $(id + '-err') && mark($(id), checks[id]()));
+
+const post = async (f, kind) => {
+  const r = await fetch('/api/reply/' + kind, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(f)))});
+  if (!r.ok || !(await r.json()).ok) throw new Error(r.status);
+};
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(checks).filter(id => !mark($(id), checks[id]()));
+  if (bad.length) { (bad[0] === 'attendance' ? $('yes') : $(bad[0])).focus(); return; }
+  if ($('no').checked) $('needs').value = '';
+  $('fail').hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
+  try {
+    if (!preview) await post(form, 'rsvp');
+    const coming = $('yes').checked, who = $('name').value.trim();
+    $('doneTitle').textContent = coming ? 'Thank you, ' + who + '. We look forward to seeing you.' : 'Thank you for letting us know, ' + who + '.';
+    $('doneText').textContent = coming ? 'Monday, 11 January 2027, from 4:30 p.m. WAT. ' + (venueText.startsWith('Venue to be') ? 'The venue is still to be confirmed.' : venueText + '.') : 'You will be missed on the evening.';
+    $('doneCal').hidden = !coming; $('donePreview').hidden = !preview;
+    form.reset(); sync(); $('ask-form').hidden = true; $('done').hidden = false; $('done').focus({preventScroll: true});
+    $('done').scrollIntoView({block: 'center'});
+  } catch {
+    $('fail').textContent = 'Your reply did not go through. Your details are still here, so please check your connection and try again.'; $('fail').hidden = false;
+  }
+  $('send').disabled = false; $('send').textContent = 'Send my reply';
+});
+const tChecks = {
+  't-name': () => $('t-name').value.trim() ? '' : 'Please enter your full name.',
+  't-text': () => $('t-text').value.trim() ? '' : 'Please write your tribute.'
+};
+for (const id in tChecks) $(id).addEventListener('input', () => $(id + '-err') && mark($(id), tChecks[id]()));
+$('t-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(tChecks).filter(id => !mark($(id), tChecks[id]()));
+  if (bad.length) { $(bad[0]).focus(); return; }
+  $('t-fail').hidden = true; $('t-send').disabled = true; $('t-send').textContent = 'Sending…';
+  try {
+    if (!preview) await post($('t-form'), 'tribute');
+    $('t-shown').textContent = $('t-ok').checked ? 'It may appear on this page once InfraCredit has read it.' : 'It will not be shown publicly.';
+    $('t-donePreview').hidden = !preview; $('t-form').reset();
+    $('t-ask').hidden = true; $('t-done').hidden = false; $('t-done').focus({preventScroll: true});
+  } catch {
+    $('t-fail').textContent = 'Your tribute did not go through. Your words are still here, so please check your connection and try again.'; $('t-fail').hidden = false;
+  }
+  $('t-send').disabled = false; $('t-send').textContent = 'Send my tribute';
+});
+$('t-again').onclick = () => { $('t-done').hidden = true; $('t-ask').hidden = false; $('t-name').focus(); };
+$('again').onclick = () => { $('done').hidden = true; $('ask-form').hidden = false; $('name').focus(); };
+
+// The header scrolls to each section and marks the one on screen.
+const menu = [...document.querySelectorAll('.top nav a')], bar = document.querySelector('.top');
+const spy = () => {
+  const line = bar.offsetHeight + innerHeight * .3, atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let now = menu[0];
+  for (const a of menu) if (atEnd || $(a.hash.slice(1)).getBoundingClientRect().top <= line) now = a;
+  for (const a of menu) a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), to = a && $(a.hash.slice(1));
+  if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  try { if (location.hash !== a.hash) history.pushState(null, '', a.hash); } catch {}
+  if (to.id === 'home') scrollTo({top: 0}); else to.scrollIntoView();
+  const heading = to.querySelector('h2');
+  if (heading && to.id !== 'home') { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+});
+addEventListener('scroll', spy, {passive: true}); addEventListener('resize', spy); spy();
+$('moments').hidden = true;
+try {
+  const r = preview || await fetch('/api/site');
+  show(preview || await r.json()); calendar(); spy();
+  if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+} catch (e) { console.error('The page details could not be loaded.', e); }
+})();
+</script>
+</body>
+</html>
