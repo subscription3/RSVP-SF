@@ -17,8 +17,8 @@ const run = async (button, job, done) => {
   button.disabled = true;
   try { await job(); if (done) toast(done); } catch (e) { toast(e.message || 'That did not work. Please try again.', true); } finally { button.disabled = false; }
 };
-const sure = text => new Promise(ok => {
-  $('askText').textContent = text; $('ask').returnValue = '';
+const sure = (text, yes = 'Delete') => new Promise(ok => {
+  $('askText').textContent = text; $('askYes').textContent = yes; $('ask').returnValue = '';
   $('askYes').onclick = () => $('ask').close('yes'); $('askNo').onclick = () => $('ask').close();
   $('ask').onclose = () => ok($('ask').returnValue === 'yes'); $('ask').showModal();
 });
@@ -152,7 +152,7 @@ const picture = (slot, title, note, extra) => {
   };
   pick.onclick = () => input.click();
   input.onchange = () => { const file = input.files[0]; input.value = ''; if (file) run(pick, async () => { const ready = await prepare(file, slot); if (!ready) return; data.images = (await call('POST', 'image/' + slot, ready)).images; draw(); toast('Picture saved'); }); };
-  undo.onclick = async () => { if (await sure('Remove this picture from the website?')) run(undo, async () => { data.images = (await call('DELETE', 'image/' + slot)).images; draw(); }, 'Picture removed'); };
+  undo.onclick = async () => { if (await sure('Remove this picture from the website?', 'Remove')) run(undo, async () => { data.images = (await call('DELETE', 'image/' + slot)).images; draw(); }, 'Picture removed'); };
   draw();
   return make('article', {}, make('div', {}, make('h3', { textContent: title }), note && make('p', { className: 'soft', textContent: note })), box, make('div', { className: 'row' }, pick, undo, input), extra);
 };
@@ -166,12 +166,69 @@ const drawPictures = () => {
   }));
 };
 
+/* Programme. Edits stay on this page until they are saved. */
+let plan = [], dirty = false;
+const mark = on => { dirty = on; $('progDirty').textContent = on ? 'You have changes that are not saved yet.' : ''; };
+const drawProgramme = focus => {
+  $('progParts').replaceChildren(...plan.map((p, pi) => {
+    const field = (obj, key, label, max, extra = {}) => { const e = make('input', { value: obj[key], maxLength: max, ...extra }); e.oninput = () => { obj[key] = e.value; mark(true); }; return make('label', {}, label, e); };
+    const rows = p.items.map((x, i) => {
+      const bold = make('input', { type: 'checkbox', checked: x.bold }); bold.onchange = () => { x.bold = bold.checked; mark(true); };
+      const name = x.title || 'new item', move = (by, sign, word) => { const b = make('button', { textContent: sign, disabled: !p.items[i + by] }); b.setAttribute('aria-label', 'Move ' + word + ': ' + name); b.onclick = () => { [p.items[i], p.items[i + by]] = [p.items[i + by], p.items[i]]; mark(true); drawProgramme([pi, i + by]); }; return b; };
+      const del = make('button', { className: 'text risk', textContent: 'Remove' }); del.setAttribute('aria-label', 'Remove: ' + name); del.onclick = () => { p.items.splice(i, 1); mark(true); drawProgramme(); };
+      return make('li', {}, field(x, 'time', 'Time', 30, { placeholder: '4:30 – 5:15' }), field(x, 'title', 'What happens', 200), field(x, 'note', 'Smaller line (optional)', 200), make('div', { className: 'mv' }, move(-1, '↑', 'up'), move(1, '↓', 'down'), del), make('label', { className: 'tick' }, bold, 'Show in bold'));
+    });
+    const add = make('button', { textContent: 'Add an item', disabled: p.items.length >= 40 }); add.onclick = () => { p.items.push({ time: '', title: '', note: '', bold: false }); mark(true); drawProgramme([pi, p.items.length - 1]); };
+    return make('div', { className: 'panel part' }, field(p, 'heading', pi ? 'Second part heading' : 'First part heading', 80), make('ol', {}, ...rows), add);
+  }));
+  if (focus) document.querySelectorAll('#progParts .part')[focus[0]].querySelectorAll('li')[focus[1]].querySelector('input').focus();
+};
+const resetProgramme = () => { plan = structuredClone(data.settings.programme); mark(false); drawProgramme(); };
+$('progSave').onclick = $('progSave2').onclick = e => run(e.target, async () => {
+  const items = plan.flatMap(p => p.items);
+  if (items.some(x => !x.title.trim() && (x.time.trim() || x.note.trim()))) throw new Error('One item has no name. Fill in “What happens”, or remove it.');
+  data.settings = (await call('POST', 'settings', { programme: plan })).settings; resetProgramme();
+}, 'Programme saved. It is on the website now');
+$('progUndo').onclick = async () => { if (!dirty || await sure('Undo the changes you have not saved?', 'Undo')) resetProgramme(); };
+addEventListener('beforeunload', e => { if (dirty || achDirty) e.preventDefault(); });
+
+/* Achievements. Edits stay on this page until they are saved. */
+let ach, achDirty = false;
+const markAch = on => { achDirty = on; $('achDirty').textContent = on ? 'You have changes that are not saved yet.' : ''; };
+const drawAch = focus => {
+  const field = (obj, key, label, max, extra = {}) => { const e = make('input', { value: obj[key], maxLength: max, ...extra }); e.oninput = () => { obj[key] = e.value; markAch(true); }; return make('label', {}, label, e); };
+  const part = (index, title, before, items, max, big, bigLabel, hint, textLabel) => {
+    const rows = items.map((x, i) => {
+      const name = [x[big], x.text].filter(Boolean).join(' ') || 'new item';
+      const move = (by, sign, word) => { const b = make('button', { textContent: sign, disabled: !items[i + by] }); b.setAttribute('aria-label', 'Move ' + word + ': ' + name); b.onclick = () => { [items[i], items[i + by]] = [items[i + by], items[i]]; markAch(true); drawAch([index, i + by]); }; return b; };
+      const del = make('button', { className: 'text risk', textContent: 'Remove' }); del.setAttribute('aria-label', 'Remove: ' + name); del.onclick = () => { items.splice(i, 1); markAch(true); drawAch(); };
+      return make('li', { className: 'two' }, field(x, big, bigLabel, big === 'year' ? 12 : 24, { placeholder: hint }), field(x, 'text', textLabel, 160), make('div', { className: 'mv' }, move(-1, '↑', 'up'), move(1, '↓', 'down'), del));
+    });
+    const add = make('button', { textContent: 'Add an item', disabled: items.length >= max }); add.onclick = () => { items.push({ [big]: '', text: '' }); markAch(true); drawAch([index, items.length - 1]); };
+    return make('div', { className: 'panel part' }, make('h3', { textContent: title }), before, make('ol', {}, ...rows), add);
+  };
+  const intro = field(ach, 'intro', 'Line under the section title', 300); intro.className = 'long';
+  $('achParts').replaceChildren(
+    part(0, 'Headline figures', intro, ach.figures, 12, 'value', 'Figure', '₦426bn', 'What it means'),
+    part(1, 'List of firsts', field(ach, 'firstsHeading', 'Heading', 80), ach.firsts, 15, 'year', 'Year', '2017', 'What was first'),
+    make('div', { className: 'panel part' }, make('h3', { textContent: 'Source' }), make('p', { className: 'soft', textContent: 'Guests see this under the figures. Keep it true if you change them.' }), field(ach, 'source', 'Name of the source', 160), field(ach, 'sourceUrl', 'Web link (optional)', 400, { type: 'url', placeholder: 'https://' })));
+  if (focus) document.querySelectorAll('#achParts .part')[focus[0]].querySelectorAll('li')[focus[1]].querySelector('input').focus();
+};
+const resetAch = () => { ach = structuredClone(data.settings.achievements); markAch(false); drawAch(); };
+$('achSave').onclick = $('achSave2').onclick = e => run(e.target, async () => {
+  if ([...ach.figures.map(x => [x.value, x.text]), ...ach.firsts.map(x => [x.year, x.text])].some(([a, b]) => a.trim() && !b.trim())) throw new Error('One item has no description. Fill it in, or remove the item.');
+  if (ach.sourceUrl.trim() && !/^https:\/\/\S+$/.test(ach.sourceUrl.trim())) throw new Error('The source link must start with https://');
+  ach.sourceUrl = ach.sourceUrl.trim();
+  data.settings = (await call('POST', 'settings', { achievements: ach })).settings; resetAch();
+}, 'Achievements saved. They are on the website now');
+$('achUndo').onclick = async () => { if (!achDirty || await sure('Undo the changes you have not saved?', 'Undo')) resetAch(); };
+
 /* Event details */
 const fields = ['venue', 'address', 'replyBy', 'contact', 'landingAlt'];
 const drawDetails = () => { for (const k of fields) $(k).value = data.settings[k]; $('showStatements').checked = data.settings.showStatements; };
 $('detailForm').onsubmit = e => { e.preventDefault(); run(e.submitter || $('detailForm').querySelector('.main'), async () => { data.settings = (await call('POST', 'settings', { ...Object.fromEntries(fields.map(k => [k, $(k).value])), showStatements: $('showStatements').checked })).settings; drawDetails(); }, 'Details saved. They are on the website now'); };
 
-const draw = () => { drawGuests(); drawTributes(); drawPictures(); drawDetails(); };
+const draw = () => { drawGuests(); drawTributes(); resetProgramme(); resetAch(); drawPictures(); drawDetails(); };
 tab('guests');
 (async () => {
   gate('', 'Loading…');

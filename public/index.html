@@ -151,15 +151,15 @@ figcaption{padding:20px 22px 24px}figcaption span{font-weight:700;color:#00708f}
 
 <style>
 #achievements{background:var(--navy);color:#fff}#achievements h2,#achievements h3{color:#fff}#achievements .in>p{max-width:38em;margin-top:14px;color:#d6e4f2}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin:40px 0 56px;padding:clamp(24px,3.5vw,44px);border-radius:16px;background:linear-gradient(135deg,#00708f,#147a5e)}.figs b{display:block;font-size:clamp(28px,3.9vw,50px);line-height:1;margin-bottom:10px}
-.years{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:2px solid #36a9e0}.years li{padding-top:18px}.years b{display:block;font-size:22px}
+.figs b,.years b{overflow-wrap:anywhere}.figs{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:36px 32px;margin:40px 0 56px;padding:clamp(24px,3.5vw,44px);border-radius:16px;background:linear-gradient(135deg,#00708f,#147a5e)}.figs b{display:block;font-size:clamp(28px,3.9vw,50px);line-height:1;margin-bottom:10px}
+.years{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:24px;border-top:2px solid #36a9e0}.years li{padding-top:18px}.years b{display:block;font-size:22px}
 #achievements .in>.src{margin-top:40px;max-width:none}
 @media(max-width:860px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.years{grid-template-columns:minmax(0,1fr);gap:0}.years li{display:grid;grid-template-columns:72px minmax(0,1fr);padding:14px 0;border-bottom:1px solid #ffffff2e}}
 </style>
 <section class="band" id="achievements"><div class="in">
   <h2>Achievements under his leadership</h2>
-  <p>What InfraCredit has done with its clients, partners and people since 2017.</p>
-  <div class="figs">
+  <p id="achIntro">What InfraCredit has done with its clients, partners and people since 2017.</p>
+  <div class="figs" id="figs">
     <div><b>₦426bn</b>of infrastructure debt supported through guarantees</div>
     <div><b>29</b>Nigerian infrastructure businesses brought to financial close</div>
     <div><b>Zero</b>losses across the guarantee portfolio</div>
@@ -167,15 +167,15 @@ figcaption{padding:20px 22px 24px}figcaption span{font-weight:700;color:#00708f}
     <div><b>100,000+</b>direct and indirect jobs</div>
     <div><b>5 million+</b>people with better access to clean power from hydro</div>
   </div>
-  <h3>Firsts for Nigeria</h3>
-  <ol class="years">
+  <h3 id="firstsHead">Firsts for Nigeria</h3>
+  <ol class="years" id="firsts">
     <li><b>2017</b>10-year corporate infrastructure bond</li>
     <li><b>2019</b>Corporate green bond</li>
     <li><b>2021</b>20-year corporate infrastructure bond</li>
     <li><b>2022</b>Blended, green-certified debt issue in naira</li>
     <li><b>2024</b>Blended green Ijara Sukuk</li>
   </ol>
-  <p class="src">Source: <a href="https://infracredit.ng/infracredit-announces-leadership-transition-as-pioneer-md-ceo-completes-ten-year-tenure/" target="_blank" rel="noopener">InfraCredit leadership announcement, 18 December 2026</a></p>
+  <p class="src" id="achSrc">Source: <a href="https://infracredit.ng/infracredit-announces-leadership-transition-as-pioneer-md-ceo-completes-ten-year-tenure/" target="_blank" rel="noopener">InfraCredit leadership announcement, 18 December 2026</a></p>
 </div></section>
 
 <style>
@@ -223,7 +223,7 @@ time{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}.pro
 </style>
 <section class="band" id="programme"><div class="in">
   <h2>The evening</h2><p>All times are p.m., West Africa Time. The programme may change slightly before the day.</p>
-  <div class="prog">
+  <div class="prog" id="prog">
     <div><h3>Welcome and reflection</h3><ol>
       <li class="big"><time>4:30 – 5:15</time><div>Welcome cocktails and networking<small>Arrival, registration and photography</small></div></li>
       <li><time>5:15 – 5:20</time><div>Opening remarks and introduction</div></li>
@@ -282,6 +282,24 @@ const show = d => {
   if (src('logo')) document.querySelector('.top img').src = src('logo');
   if (src('landing')) { const l = document.querySelector('.landing'); l.src = src('landing'); l.alt = d.landingAlt; }
   if (src('hero')) $('achievements').style.backgroundImage = 'linear-gradient(#013370e0,#013370b0 50%,#013370d0),url("' + src('hero') + '")';
+  const a = d.achievements, cell = (tag, big, text) => { const e = make(tag); if (big) e.append(make('b', big)); e.append(text); return e; };
+  $('achIntro').textContent = a.intro;
+  $('figs').replaceChildren(...a.figures.map(x => cell('div', x.value, x.text))); $('figs').hidden = !a.figures.length;
+  $('figs').style.setProperty('--n', [1, 2, 4].includes(a.figures.length) ? a.figures.length : 3);
+  $('firstsHead').textContent = a.firstsHeading; $('firsts').replaceChildren(...a.firsts.map(x => cell('li', x.year, x.text)));
+  $('firsts').hidden = $('firstsHead').hidden = !a.firsts.length; $('firsts').style.setProperty('--n', Math.min(5, a.firsts.length));
+  const link = make('a', a.source); link.href = a.sourceUrl; link.target = '_blank'; link.rel = 'noopener';
+  $('achSrc').replaceChildren('Source: ', a.sourceUrl.startsWith('https://') ? link : a.source); $('achSrc').hidden = !a.source;
+  $('prog').replaceChildren(...d.programme.filter(p => p.items.length).map(p => {
+    const part = make('div'), list = make('ol');
+    for (const x of p.items) {
+      const li = make('li', '', x.bold && 'big'), what = make('div', x.title);
+      if (x.note) what.append(make('small', x.note));
+      li.append(make('time', x.time), what); list.append(li);
+    }
+    if (p.heading) part.append(make('h3', p.heading));
+    part.append(list); return part;
+  }));
   d.moments.forEach((m, i) => {
     const url = src('photo-' + (i + 1));
     if (!m.title || !url && !preview) return;

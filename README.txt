@@ -34,6 +34,8 @@ THE STAFF PAGE
   Add /admin to the end of the website address. It is not linked from the public page.
   Guest list     Search, filter, print, or download for Excel.
   Tributes       Read each message and choose which ones go on the website.
+  Achievements   Change the headline figures, the list of firsts and the source line.
+  Programme      Change the order of events: times, wording, new items and their order.
   Pictures       Upload or change the landing picture, the Achievements background, the logo and
                  up to nine event photos.
                  Any size or shape works: each picture is fitted to its box, and you can

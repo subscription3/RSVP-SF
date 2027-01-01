@@ -41,6 +41,17 @@ export default async (req, context) => {
       const n = b.moment?.index === i ? b.moment : m;
       return { year: text(n.year, 12), title: text(n.title, 90), text: text(n.text, 220) };
     });
+    next.programme = !Array.isArray(b.programme) ? now.programme : now.programme.map((old, i) => {
+      const p = b.programme[i] || old, items = Array.isArray(p.items) ? p.items.slice(0, 40) : [];
+      return { heading: text(p.heading, 80), items: items.map(x => ({ time: text(x?.time, 30), title: text(x?.title, 200), note: text(x?.note, 200), bold: x?.bold === true })).filter(x => x.title) };
+    });
+    const a = b.achievements, list = (v, max, clean) => (Array.isArray(v) ? v.slice(0, max).map(clean).filter(x => x.text) : []);
+    next.achievements = !a || typeof a !== 'object' ? now.achievements : {
+      intro: text(a.intro, 300), firstsHeading: text(a.firstsHeading, 80),
+      figures: list(a.figures, 12, x => ({ value: text(x?.value, 24), text: text(x?.text, 160) })),
+      firsts: list(a.firsts, 15, x => ({ year: text(x?.year, 12), text: text(x?.text, 160) })),
+      source: text(a.source, 160), sourceUrl: /^https:\/\/\S+$/.test(a.sourceUrl || '') ? text(a.sourceUrl, 400) : '',
+    };
     await site().setJSON('settings', next);
     return json({ settings: { ...DEFAULTS, ...next } });
   }

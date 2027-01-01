@@ -29,6 +29,8 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 .pic{aspect-ratio:3/2;border-radius:10px;background:#dfeaf3;display:grid;place-items:center;overflow:hidden;color:var(--soft);text-align:center}.pic img{width:100%;height:100%;object-fit:cover}.pic.logo img{object-fit:contain;background:#fff}
 #fit{max-width:min(660px,94vw)}#fitBox{display:block;margin:16px auto 0;max-width:100%;max-height:52vh;border-radius:10px;cursor:move;touch-action:none;background:#dfeaf3}#fit input[type=range]{padding:0;border:0;accent-color:var(--cyan)}#fit label{margin-top:14px}#fitSmall{margin-top:10px;color:#8a3b12;font-weight:500}
 .tri{display:grid;grid-template-columns:90px 1fr;gap:10px}.tri label:nth-child(3),.tri button{grid-column:1/-1}.tri button{justify-self:start}.tri textarea{min-height:74px}
+.part{margin-bottom:22px}.part>h3{margin-bottom:4px}.part li.two{grid-template-columns:170px minmax(0,1fr) auto}.part>label+label{margin-top:14px}.part>label.long{max-width:none}.part>label{max-width:420px}.part ol{list-style:none;margin:16px 0;padding:0}.part li{display:grid;grid-template-columns:130px minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px 12px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}.part li .tick{grid-column:2/4;align-items:center}.part li .tick input{margin:0}.mv{display:flex;gap:4px}.mv button{min-width:44px;padding:8px 10px}
+@media(max-width:820px){.part li,.part li.two{grid-template-columns:minmax(0,1fr)}.part li .tick{grid-column:auto}}
 blockquote{margin:0;white-space:pre-line;font-size:17px;overflow-wrap:anywhere}#details form{display:grid;gap:16px;max-width:620px}.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400}.tick input{width:20px;height:20px;margin:2px 0 0;flex:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;max-width:calc(100vw - 32px);z-index:9}#toast.bad{background:#8f1713}
 dialog{border:0;border-radius:14px;padding:26px;max-width:min(440px,92vw)}dialog::backdrop{background:#011d42b3}dialog .row{margin-top:20px;justify-content:flex-end}
@@ -59,7 +61,7 @@ dialog{border:0;border-radius:14px;padding:26px;max-width:min(440px,92vw)}dialog
 <div id="app" hidden>
   <header><img src="/logo.png" alt="InfraCredit"><div><h1>Send-forth staff page</h1></div><span class="who soft" id="who"></span><a class="btn" href="/" target="_blank" rel="noopener" id="view">View website</a><button id="signout">Sign out</button></header>
   <nav role="tablist" aria-label="Staff page">
-    <button role="tab" data-tab="guests" id="t-guests">Guest list</button><button role="tab" data-tab="tributes" id="t-tributes">Tributes</button><button role="tab" data-tab="pictures" id="t-pictures">Pictures</button><button role="tab" data-tab="details" id="t-details">Event details</button>
+    <button role="tab" data-tab="guests" id="t-guests">Guest list</button><button role="tab" data-tab="tributes" id="t-tributes">Tributes</button><button role="tab" data-tab="achievements" id="t-achievements">Achievements</button><button role="tab" data-tab="programme" id="t-programme">Programme</button><button role="tab" data-tab="pictures" id="t-pictures">Pictures</button><button role="tab" data-tab="details" id="t-details">Event details</button>
   </nav>
   <main>
     <section id="guests" role="tabpanel" aria-labelledby="t-guests">
@@ -71,6 +73,16 @@ dialog{border:0;border-radius:14px;padding:26px;max-width:min(440px,92vw)}dialog
     <section id="tributes" role="tabpanel" aria-labelledby="t-tributes" hidden>
       <div class="row top"><div><h2>Tributes</h2><p class="soft">Nothing appears on the website until you choose “Show on website”.</p></div><button id="csvT">Download for Excel</button></div>
       <div id="tributeList"></div>
+    </section>
+    <section id="achievements" role="tabpanel" aria-labelledby="t-achievements" hidden>
+      <div class="row top"><div><h2>Achievements</h2><p class="soft">Change anything below, then save. Guests see the old version until you do. Check every figure against an approved source.</p></div><button class="main" id="achSave">Save achievements</button></div>
+      <div id="achParts"></div>
+      <div class="row" style="margin-top:20px"><button class="main" id="achSave2">Save achievements</button><button id="achUndo">Undo unsaved changes</button><span id="achDirty" role="status" class="no"></span></div>
+    </section>
+    <section id="programme" role="tabpanel" aria-labelledby="t-programme" hidden>
+      <div class="row top"><div><h2>Programme</h2><p class="soft">Change anything below, then save. Guests see the old version until you do.</p></div><button class="main" id="progSave">Save programme</button></div>
+      <div id="progParts"></div>
+      <div class="row" style="margin-top:20px"><button class="main" id="progSave2">Save programme</button><button id="progUndo">Undo unsaved changes</button><span id="progDirty" role="status" class="no"></span></div>
     </section>
     <section id="pictures" role="tabpanel" aria-labelledby="t-pictures" hidden>
       <h2>Pictures</h2><p class="soft">Use JPG or PNG, any size or shape. Each picture is fitted to its box for you. Changes appear on the website straight away. Only use pictures InfraCredit has the right to use.</p>
