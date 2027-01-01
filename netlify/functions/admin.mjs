@@ -35,7 +35,7 @@ export default async (req, context) => {
 
   if (call === 'POST settings') {
     const now = await settings(), next = {};
-    for (const [k, max] of [['venue', 160], ['address', 240], ['replyBy', 80], ['contact', 160], ['heroCaption', 160]]) next[k] = k in b ? text(b[k], max) : now[k];
+    for (const [k, max] of [['venue', 160], ['address', 240], ['replyBy', 80], ['contact', 160], ['landingAlt', 300]]) next[k] = k in b ? text(b[k], max) : now[k];
     next.showStatements = 'showStatements' in b ? b.showStatements === true : now.showStatements;
     next.moments = now.moments.map((m, i) => {
       const n = b.moment?.index === i ? b.moment : m;

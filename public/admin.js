@@ -107,7 +107,7 @@ const drawTributes = () => {
 
 /* Every picture is cropped to the exact shape of its box on the website and saved at one fixed size.
    This happens in the browser before sending, which also removes any location data. */
-const SIZES = { portrait: [800, 1000], hero: [1800, 720] }, sizeOf = slot => SIZES[slot] || [1500, 1000];
+const SIZES = { landing: [1200, 1257], hero: [1800, 720] }, sizeOf = slot => SIZES[slot] || [1500, 1000];
 const toFile = (canvas, type) => new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error('That picture could not be prepared.')), type, .87));
 const prepare = async (file, slot) => {
   let pic; try { pic = await createImageBitmap(file); } catch { throw new Error('That file could not be opened. Please choose a JPG or PNG picture.'); }
@@ -117,7 +117,7 @@ const prepare = async (file, slot) => {
   }
   const [W, H] = sizeOf(slot), c = $('fitBox'), x = c.getContext('2d'), fill = Math.max(W / pic.width, H / pic.height);
   c.width = W; c.height = H; $('fitZoom').value = 1;
-  let px = .5, py = slot === 'portrait' ? .15 : slot === 'hero' ? .5 : .3; // where to start: keep heads in view
+  let px = .5, py = slot.startsWith('photo') ? .3 : .5; // where to start: keep heads in view
   const limit = v => Math.min(1, Math.max(0, v));
   const draw = () => {
     const k = fill * $('fitZoom').value, w = pic.width * k, h = pic.height * k;
@@ -140,13 +140,13 @@ const prepare = async (file, slot) => {
   });
   return use ? toFile(c, 'image/jpeg') : null;
 };
-const url = slot => data.images[slot] ? (window.PREVIEW_PICS?.[slot] || '/api/image/' + slot + '?v=' + data.images[slot]) : { logo: '/logo.png', hero: '/hero.jpg' }[slot];
+const url = slot => data.images[slot] ? (window.PREVIEW_PICS?.[slot] || '/api/image/' + slot + '?v=' + data.images[slot]) : { logo: '/logo.png', hero: '/hero.jpg', landing: '/landing.jpg' }[slot];
 const picture = (slot, title, note, extra) => {
   const box = make('div', { className: 'pic ' + slot }), input = make('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true }), pick = make('button', { className: 'main' }), undo = make('button', { className: 'text risk' });
-  if (slot !== 'logo') box.style.aspectRatio = sizeOf(slot).join('/'); if (slot === 'portrait') box.style.width = 'min(100%,190px)';
+  if (slot !== 'logo') box.style.aspectRatio = sizeOf(slot).join('/'); if (slot === 'landing') box.style.width = 'min(100%,230px)';
   pick.setAttribute('aria-label', 'Choose picture: ' + title);
   const draw = () => {
-    const src = url(slot), own = !!data.images[slot], builtIn = slot === 'logo' || slot === 'hero';
+    const src = url(slot), own = !!data.images[slot], builtIn = !slot.startsWith('photo');
     box.replaceChildren(src ? make('img', { src, alt: '' }) : 'No picture yet'); pick.textContent = src ? 'Change picture' : 'Upload picture';
     undo.textContent = builtIn ? 'Go back to the original' : 'Remove picture'; undo.hidden = !own;
   };
@@ -157,7 +157,7 @@ const picture = (slot, title, note, extra) => {
   return make('article', {}, make('div', {}, make('h3', { textContent: title }), note && make('p', { className: 'soft', textContent: note })), box, make('div', { className: 'row' }, pick, undo, input), extra);
 };
 const drawPictures = () => {
-  $('mainPics').replaceChildren(picture('portrait', 'Portrait of Chinua', 'Upright photo, beside the title'), picture('hero', 'Landing picture', 'Wide photo. Change its caption under Event details'), picture('logo', 'InfraCredit logo', 'PNG with a clear or white background'));
+  $('mainPics').replaceChildren(picture('landing', 'Landing picture', 'Almost square, beside the RSVP form'), picture('hero', 'Achievements background', 'Wide photo, shown under a navy tint'), picture('logo', 'InfraCredit logo', 'PNG with a clear or white background'));
   $('eventPics').replaceChildren(...data.settings.moments.map((m, i) => {
     const f = (label, value, max, tag = 'input') => { const e = make(tag, { value, maxLength: max }); return [e, make('label', {}, label, e)]; };
     const [y, ly] = f('Year', m.year, 12), [t, lt] = f('Title', m.title, 90), [x, lx] = f('Caption', m.text, 220, 'textarea'), b = make('button', { textContent: 'Save wording' });
@@ -167,7 +167,7 @@ const drawPictures = () => {
 };
 
 /* Event details */
-const fields = ['venue', 'address', 'replyBy', 'contact', 'heroCaption'];
+const fields = ['venue', 'address', 'replyBy', 'contact', 'landingAlt'];
 const drawDetails = () => { for (const k of fields) $(k).value = data.settings[k]; $('showStatements').checked = data.settings.showStatements; };
 $('detailForm').onsubmit = e => { e.preventDefault(); run(e.submitter || $('detailForm').querySelector('.main'), async () => { data.settings = (await call('POST', 'settings', { ...Object.fromEntries(fields.map(k => [k, $(k).value])), showStatements: $('showStatements').checked })).settings; drawDetails(); }, 'Details saved. They are on the website now'); };
 

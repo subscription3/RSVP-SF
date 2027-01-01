@@ -4,11 +4,11 @@ import { getStore } from '@netlify/blobs';
 export const guests = () => getStore({ name: 'guests', consistency: 'strong' });
 export const site = () => getStore({ name: 'site', consistency: 'strong' });
 
-export const SLOTS = ['logo', 'hero', 'portrait', ...Array.from({ length: 9 }, (_, i) => 'photo-' + (i + 1))];
+export const SLOTS = ['landing', 'hero', 'logo', ...Array.from({ length: 9 }, (_, i) => 'photo-' + (i + 1))];
 const blank = { year: '', title: '', text: '' };
 export const DEFAULTS = {
   venue: '', address: '', replyBy: '', contact: '',
-  heroCaption: 'Shiroro hydropower plant, Niger State',
+  landingAlt: 'InfraCredit tribute artwork: Chinua Azubike in front of a large number 10 filled with event photos. It reads: A decade of vision. A legacy of impact.',
   showStatements: true,
   moments: [
     { year: '2017', title: 'The first guaranteed bond', text: 'The signing of Viathan Group’s ₦10 billion bond, the first InfraCredit guaranteed.' },
